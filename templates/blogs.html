@@ -2,11 +2,56 @@
 
 {% block title %}
 
+{% if data.category %}
 
-<title>کشف بهترین رستوران‌ها، کافه‌ها و غذاخوری‌های نزدیک من با گوجه | وبلاگ گوجه</title>
+<title>دسته‌بندی {{ data.category.label }}</title>
+<meta name="description" content="{{ data.category.detail }}" />
 
+<meta property="og:title" content="وبلاگ گوجه | دسته بندی {{ data.category.label }}">
+<meta property="og:description" content="{{ data.category.detail }}">
+<meta property="og:url" content="https://gooje.app/blogs/categories/{{ data.category.slug }}">
+
+<meta name="twitter:title" content="وبلاگ گوجه | دسته بندی {{ data.category.label }}">
+<meta name="twitter:description" content="{{ data.category.detail }}">
+
+<link rel="canonical" href="https://gooje.app/blogs/categories/{{ data.category.slug }}">
+<link rel="alternate" hreflang="fa" href="https://gooje.app/blogs/categories/{{ data.category.slug }}">
+<link rel="alternate" hreflang="x-default" href="https://gooje.app/blogs/categories/{{ data.category.slug }}">
+
+{% elif data.tag %}
+
+<title>برچسب {{ data.tag.label }}</title>
+<meta name="description" content="{{ data.tag.detail }}" />
+
+<meta property="og:title" content="وبلاگ گوجه | برچسب {{ data.tag.label }}">
+<meta property="og:description" content="{{ data.tag.detail }}">
+<meta property="og:url" content="https://gooje.app/blogs/tags/{{ data.tag.slug }}">
+
+<meta name="twitter:title" content="وبلاگ گوجه | برچسب {{ data.tag.label }}">
+<meta name="twitter:description" content="{{ data.tag.detail }}">
+
+<link rel="canonical" href="https://gooje.app/blogs/tags/{{ data.tag.slug }}">
+<link rel="alternate" hreflang="fa" href="https://gooje.app/blogs/tags/{{ data.tag.slug }}">
+<link rel="alternate" hreflang="x-default" href="https://gooje.app/blogs/tags/{{ data.tag.slug }}">
+
+{% else %}
+<title>مقالات گوجه</title>
 <meta name="description"
-  content="با گوجه، بهترین رستوران‌ها، کافه‌ها، بستنی‌فروشی‌ها و غذاخوری‌های نزدیک خود را پیدا کنید. وبلاگ گوجه به شما راهنمایی می‌کند که بهترین گزینه‌ها را انتخاب کنید.">
+   content="با گوجه، بهترین رستوران‌ها، کافه‌ها، بستنی‌فروشی‌ها و غذاخوری‌های نزدیک خود را پیدا کنید. وبلاگ گوجه به شما راهنمایی می‌کند که بهترین گزینه‌ها را انتخاب کنید." />
+
+<meta property="og:title" content="وبلاگ گوجه | کشف بهترین رستوران‌ها، کافه‌ها و غذاخوری‌های نزدیک من با گوجه">
+<meta property="og:description"
+   content="با گوجه، بهترین رستوران‌ها، کافه‌ها، بستنی‌فروشی‌ها و غذاخوری‌های نزدیک خود را پیدا کنید. وبلاگ گوجه به شما راهنمایی می‌کند که بهترین گزینه‌ها را انتخاب کنید.">
+<meta property="og:url" content="https://gooje.app/blogs">
+
+<meta name="twitter:title" content="وبلاگ گوجه | کشف بهترین رستوران‌ها، کافه‌ها و غذاخوری‌های نزدیک من با گوجه">
+<meta name="twitter:description" content="با گوجه، بهترین رستوران‌ها، کافه‌ها، بستنی‌فروشی‌ها و غذاخوری‌های نزدیک خود را پیدا کنید. وبلاگ گوجه به شما راهنمایی می‌کند که بهترین گزینه‌ها را انتخاب کنید.">
+
+<link rel="canonical" href="https://gooje.app/blogs/">
+<link rel="alternate" hreflang="fa" href="https://gooje.app/blogs/">
+<link rel="alternate" hreflang="x-default" href="https://gooje.app/blogs/">
+{% endif %}
+
 
 
 
@@ -14,14 +59,15 @@
 
 {% block header %}
 
+<link rel="stylesheet" href="/simurgh-ssrs/style/blogs.css"  />
 <link rel="stylesheet" href="/site-static/style/pages/blogs.css">
 
-<script src="/site-static/script/blogs.js" defer></script>
+<!-- <script src="/site-static/script/blogs.js" defer></script> -->
 
 
-<link rel="canonical" href="https://gooje.app/blogs">
-<link rel="alternate" hreflang="fa" href="https://gooje.app/blogs">
-<link rel="alternate" hreflang="x-default" href="https://gooje.app/blogs">
+<!-- <link rel="canonical" href="https://gooje.app/blogs"> -->
+<!-- <link rel="alternate" hreflang="fa" href="https://gooje.app/blogs"> -->
+<!-- <link rel="alternate" hreflang="x-default" href="https://gooje.app/blogs"> -->
 
 <script type="application/ld+json">
     {
@@ -119,7 +165,7 @@
   </header>
 
   <div class="simurgh--blogs">
-    {{ blogs_body | safe }}
+    {{ data.body | safe }}
   </div>
 
 
